@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sesli Sayfa - Sayfalar sussun, hikâyeler konuşsun." />
+  <title>Sesli Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+/* ===== Sesli Sayfa ===== */
+:root {
+  --bg: #0a1535;
+  --bg-2: #0d1b44;
+  --panel: rgba(30, 52, 110, 0.55);
+  --panel-solid: #14275a;
+  --border: rgba(120, 150, 220, 0.45);
+  --text: #e8eefc;
+  --muted: #a9b8dd;
+  --accent: #8fb4ff;
+  --accent-2: #b9ccff;
+  --track: rgba(130, 160, 230, 0.28);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+  --base: 16px;
+}
+
+body.light {
+  --bg: #f3f6ff;
+  --bg-2: #e6ecfb;
+  --panel: rgba(255, 255, 255, 0.85);
+  --panel-solid: #ffffff;
+  --border: rgba(60, 90, 170, 0.35);
+  --text: #14214a;
+  --muted: #4c5c8a;
+  --accent: #3b62d6;
+  --accent-2: #2a4aa8;
+  --track: rgba(60, 90, 170, 0.2);
+  --shadow: 0 8px 24px rgba(40, 60, 120, 0.15);
+}
+
+body.contrast {
+  --bg: #000;
+  --bg-2: #000;
+  --panel: #000;
+  --panel-solid: #000;
+  --border: #fff;
+  --text: #fff;
+  --muted: #ffe066;
+  --accent: #ffe066;
+  --accent-2: #fff;
+  --track: #555;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: var(--base); background: #0a1535; }
+body.light, html:has(body.light) { background: #f3f6ff; }
+
+body {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg) 60%) fixed;
+  min-height: 100vh;
+  line-height: 1.3;
+}
+
+[hidden] { display: none !important; }
+svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+svg.fill, .fill { fill: currentColor; stroke: none; }
+button, input, label { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.app { max-width: 1400px; margin: 0 auto; padding: 1.2rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+/* ===== Üst bar ===== */
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 1.2rem; }
+.logo { width: 6rem; height: 5rem; stroke: none; fill: none; }
+.logo * { stroke-linecap: round; }
+.brand h1 { font-size: 3rem; font-weight: 700; letter-spacing: .5px; }
+.slogan { font-style: italic; font-size: 1.15rem; color: var(--accent-2); }
+
+.welcome { border-left: 1px solid var(--border); padding-left: 2rem; }
+.welcome h2 { font-size: 2.2rem; font-weight: 600; }
+.user { display: flex; align-items: center; gap: .8rem; margin-top: .4rem; font-size: 1.25rem; }
+.user svg { width: 2.4rem; height: 2.4rem; fill: currentColor; stroke: none; }
+
+.top-actions { display: flex; flex-direction: column; gap: .8rem; align-items: flex-end; }
+.top-row { display: flex; gap: .8rem; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .6rem 1.4rem; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--border);
+  font-size: 1.15rem; transition: transform .15s, background .2s;
+}
+.pill:hover { transform: translateY(-2px); background: var(--panel-solid); }
+.pill svg { fill: currentColor; stroke: none; }
+label.pill svg, #cameraBtn svg { fill: none; stroke: currentColor; }
+.avatar {
+  width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--panel);
+  display: grid; place-items: center;
+}
+.avatar svg { width: 2rem; height: 2rem; fill: currentColor; stroke: none; }
+
+.search {
+  display: flex; align-items: center; gap: .8rem;
+  width: min(32rem, 100%);
+  padding: .65rem 1.4rem; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--border);
+  color: var(--muted);
+}
+.search input { flex: 1; background: none; border: none; outline: none; font-size: 1.15rem; color: var(--text); min-width: 0; }
+.search input::placeholder { color: var(--muted); }
+
+/* ===== Ana alan ===== */
+.main { display: flex; flex-direction: column; gap: 1.4rem; }
+.reading-area { display: flex; gap: 1.2rem; align-items: stretch; }
+
+.font-controls { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; width: 5.5rem; }
+.font-btn {
+  width: 5.2rem; height: 5.2rem; border-radius: 20px;
+  background: var(--panel); border: 1px solid var(--border);
+  font-size: 2.4rem; transition: transform .15s, background .2s;
+}
+.font-btn sup { font-size: 1.3rem; }
+.font-btn:hover { background: var(--panel-solid); transform: scale(1.05); }
+.font-label { font-size: 1.15rem; }
+
+.divider-v { width: 1px; background: var(--border); align-self: stretch; }
+.divider-v.small { min-height: 2.5rem; }
+
+.recent { flex: 1; min-width: 0; }
+.section-title { display: flex; align-items: center; gap: .9rem; margin-bottom: .9rem; }
+.section-title svg { width: 2.2rem; height: 2.2rem; }
+.section-title h3 { font-size: 2rem; font-weight: 600; }
+
+.cards {
+  display: flex; gap: 1.2rem; overflow-x: auto; padding-bottom: .9rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--accent) transparent;
+}
+.cards::-webkit-scrollbar { height: 8px; }
+.cards::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; opacity: .6; }
+.cards::-webkit-scrollbar-track { background: var(--track); border-radius: 8px; }
+
+.book {
+  flex: 1 1 15rem; min-width: 15rem; scroll-snap-align: start;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.book:hover { transform: translateY(-4px); }
+.book.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.cover { position: relative; height: 9.5rem; }
+.cover svg { width: 100%; height: 100%; stroke: none; display: block; }
+.dots {
+  position: absolute; top: .6rem; right: .6rem;
+  background: rgba(10, 21, 53, .65); color: #fff;
+  border-radius: 999px; padding: .1rem .9rem; font-size: 1.2rem; letter-spacing: 2px;
+  backdrop-filter: blur(4px);
+}
+.info { padding: 1rem 1.2rem 1.1rem; }
+.info h4 { font-size: 1.55rem; font-weight: 600; }
+.author { color: var(--muted); font-size: 1.15rem; margin-bottom: .6rem; }
+.progress { height: .6rem; border-radius: 999px; background: var(--track); overflow: hidden; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+.meta { margin-top: .5rem; color: var(--muted); font-size: 1.1rem; }
+
+.library-card {
+  flex: 0 0 14rem; scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  text-decoration: none; color: var(--text); font-size: 1.5rem; font-weight: 600;
+  background: linear-gradient(160deg, rgba(110, 150, 240, .35), rgba(40, 70, 150, .45));
+  border: 1.5px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .2s;
+}
+.library-card:hover { transform: translateY(-4px); }
+.library-card > svg { width: 5rem; height: 5rem; stroke-width: 1.4; }
+.library-card .round { width: 3.4rem; height: 3.4rem; border: 1.5px solid var(--text); border-radius: 50%; display: grid; place-items: center; }
+.library-card .round svg { width: 1.4rem; height: 1.4rem; }
+.no-result { color: var(--muted); font-size: 1.2rem; padding: 1rem 0; }
+
+/* ===== Paneller ===== */
+.panels { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.4rem; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.6rem 1.3rem; box-shadow: var(--shadow); }
+.stats-body { display: flex; align-items: center; gap: 1.8rem; }
+.gauge { position: relative; width: 14rem; flex-shrink: 0; }
+.gauge svg { width: 100%; height: auto; stroke-width: 14; }
+.g-bg { stroke: var(--track); }
+.g-fill { stroke: var(--accent); stroke-dasharray: 251.3; stroke-dashoffset: 251.3; transition: stroke-dashoffset 1.4s ease; }
+.gauge-text { position: absolute; inset: auto 0 0 0; text-align: center; display: flex; flex-direction: column; }
+.gauge-text strong { font-size: 2.4rem; line-height: 1; }
+.gauge-text span { font-size: 1.05rem; color: var(--muted); }
+.numbers { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+.numbers li { display: flex; gap: 1.2rem; align-items: center; }
+.numbers svg { width: 2.6rem; height: 2.6rem; }
+.numbers small { display: block; color: var(--muted); font-size: 1.1rem; }
+.numbers b { font-size: 1.5rem; font-weight: 600; }
+
+.highlights blockquote { text-align: center; font-style: italic; font-size: 1.75rem; padding: .8rem 1.5rem; }
+.highlights cite { display: block; margin-top: .8rem; font-size: 1.3rem; font-style: normal; }
+
+/* ===== Oynatıcı ===== */
+.player {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap;
+  padding: .9rem 1.4rem; border-radius: 28px;
+  background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.tools { display: flex; gap: 1rem; flex-wrap: wrap; }
+.player .pill { background: var(--panel-solid); cursor: pointer; }
+.transport { display: flex; align-items: center; gap: 2.2rem; }
+.ctrl { padding: .5rem; border-radius: 50%; transition: transform .15s; }
+.ctrl:hover { transform: scale(1.15); }
+.ctrl svg { width: 2.2rem; height: 2.2rem; }
+.play {
+  width: 5.2rem; height: 5.2rem; border-radius: 50%;
+  background: var(--accent-2); color: #0a1535;
+  display: grid; place-items: center;
+  box-shadow: 0 0 22px rgba(143, 180, 255, .55); transition: transform .15s;
+}
+.play:hover { transform: scale(1.07); }
+.play svg { width: 2.4rem; height: 2.4rem; }
+.volume { display: flex; align-items: center; gap: 1rem; }
+.volume svg { width: 2rem; height: 2rem; }
+.volume .stroke { fill: none; stroke: currentColor; stroke-width: 1.8; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 13rem; height: 6px; border-radius: 6px; background: var(--track); outline-offset: 6px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-2); cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-2); border: none; cursor: pointer; }
+.round-btn {
+  width: 3.8rem; height: 3.8rem; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--panel-solid);
+  display: grid; place-items: center; transition: transform .15s, background .2s;
+}
+.round-btn:hover { transform: scale(1.08); }
+.round-btn[aria-pressed="true"] { background: var(--accent); color: #0a1535; }
+body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
+
+/* ===== Bildirim ===== */
+.toast {
+  position: fixed; left: 50%; bottom: 7rem; transform: translate(-50%, 20px);
+  background: var(--panel-solid); color: var(--text); border: 1px solid var(--accent);
+  padding: .8rem 1.6rem; border-radius: 14px; font-size: 1.15rem;
+  opacity: 0; pointer-events: none; transition: .3s; max-width: 90vw; z-index: 10;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== Duyarlı tasarım ===== */
+@media (max-width: 1100px) {
+  .topbar { grid-template-columns: 1fr; gap: 1rem; }
+  .welcome { border-left: none; padding-left: 0; }
+  .top-actions { align-items: stretch; }
+  .top-row { justify-content: flex-end; }
+  .panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  html { font-size: calc(var(--base) * .9); }
+  .app { padding: 1rem; }
+  .reading-area { flex-direction: column; }
+  .font-controls { flex-direction: row; width: auto; justify-content: center; }
+  .font-btn { width: 4rem; height: 4rem; font-size: 1.8rem; }
+  .divider-v { display: none; }
+  .book { flex-basis: 17rem; }
+  .stats-body { flex-direction: column; align-items: flex-start; }
+  .player { justify-content: center; }
+  .player .divider-v { display: none; }
+  .brand h1 { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ÜST BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 120 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a78bfa" />
+              <stop offset="1" stop-color="#60a5fa" />
+            </linearGradient>
+          </defs>
+          <path d="M18 62 C18 28 32 12 60 12 C88 12 102 28 102 62" fill="none" stroke="url(#lg)" stroke-width="7" stroke-linecap="round" />
+          <rect x="10" y="48" width="14" height="26" rx="7" fill="#e2e8f0" />
+          <rect x="96" y="48" width="14" height="26" rx="7" fill="#e2e8f0" />
+          <g stroke="#93a8fb" stroke-width="3" stroke-linecap="round">
+            <line x1="40" y1="52" x2="40" y2="60" /><line x1="47" y1="44" x2="47" y2="68" />
+            <line x1="54" y1="36" x2="54" y2="76" /><line x1="60" y1="28" x2="60" y2="84" />
+            <line x1="66" y1="36" x2="66" y2="76" /><line x1="73" y1="44" x2="73" y2="68" />
+            <line x1="80" y1="52" x2="80" y2="60" />
+          </g>
+          <path d="M10 82 Q35 74 60 86 Q85 74 110 82 L110 92 Q85 84 60 96 Q35 84 10 92 Z" fill="#fde8c8" />
+        </svg>
+        <div>
+          <h1>Sesli Sayfa</h1>
+          <p class="slogan">Sayfalar Sussun, Hikâyeler Konuşsun.</p>
+        </div>
+      </div>
+
+      <div class="welcome">
+        <h2>Hoş geldiniz</h2>
+        <div class="user">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" /><path d="M3.5 21c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
+          <span>Yasemin Demirel</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="top-row">
+          <button class="pill" id="settingsBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.2 5.2-.1-1.4 1.8-1.4-1.8-3.1-2.1.8a7.8 7.8 0 0 0-1.2-.7L16.4 5h-3.6l-.4 2.2c-.4.2-.8.4-1.2.7l-2.1-.8-1.8 3.1 1.8 1.4-.1 1.4.1 1.4-1.8 1.4 1.8 3.1 2.1-.8c.4.3.8.5 1.2.7l.4 2.2h3.6l.4-2.2c.4-.2.8-.4 1.2-.7l2.1.8 1.8-3.1-1.8-1.4z" /></svg>
+            Ayarlar
+          </button>
+          <button class="avatar" type="button" aria-label="Profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" /><path d="M3.5 21c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
+          </button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
+          <input id="searchInput" type="search" placeholder="Uygulama içinde ara..." aria-label="Uygulama içinde ara" />
+        </label>
+      </div>
+    </header>
+
+    <!-- ANA ALAN -->
+    <main class="main">
+      <div class="reading-area">
+        <div class="font-controls" role="group" aria-label="Yazı boyutu">
+          <button id="fontUp" class="font-btn" type="button" aria-label="Yazıyı büyüt">A<sup>+</sup></button>
+          <span id="fontLabel" class="font-label">16px</span>
+          <button id="fontDown" class="font-btn" type="button" aria-label="Yazıyı küçült">A<sup>-</sup></button>
+        </div>
+
+        <div class="divider-v"></div>
+
+        <section class="recent">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z" /><line x1="12" y1="6" x2="12" y2="20" /></svg>
+            <h3>Son Okunanlar</h3>
+          </div>
+
+          <div class="cards" id="cards">
+            <article class="book" data-title="Sonsuzluk Denizi" data-author="M. Arslan" data-genre="Kurgu"
+                     data-text="Sonsuzluk Denizi. Dalgalar kıyıya vururken, gökyüzü mor ve pembe renklere bürünüyordu. Uzakta bir yelken, ufka doğru yavaşça süzülüyordu.">
+              <div class="cover cover-sea">
+                <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a8f" /><stop offset=".6" stop-color="#c58aa8" /><stop offset="1" stop-color="#e9b79c" /></linearGradient></defs>
+                  <rect width="300" height="150" fill="url(#sky1)" />
+                  <path d="M120 100 L170 62 L205 48 L250 56 L300 40 L300 110 L120 110 Z" fill="#2c3552" />
+                  <path d="M150 110 L200 74 L250 70 L300 60 L300 110 Z" fill="#1d2640" />
+                  <rect y="100" width="300" height="50" fill="#44507a" />
+                  <rect y="112" width="300" height="38" fill="#2f3a63" opacity=".7" />
+                </svg>
+                <button class="dots" type="button" aria-label="Seçenekler">•••</button>
+              </div>
+              <div class="info">
+                <h4>Sonsuzluk Denizi</h4>
+                <p class="author">M. Arslan</p>
+                <div class="progress"><span style="width:42%"></span></div>
+                <p class="meta">%42 · Kurgu</p>
+              </div>
+            </article>
+
+            <article class="book" data-title="Sessiz Düşünceler" data-author="E. Yılmaz" data-genre="Felsefe"
+                     data-text="Sessiz Düşünceler. Bazen en derin cevaplar, en sessiz anlarda gelir. Zihin durulduğunda, kalp konuşmaya başlar.">
+              <div class="cover cover-lily">
+                <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="150" fill="#3f5668" />
+                  <g fill="#e8eef0" opacity=".95">
+                    <g transform="translate(130 80)"><ellipse rx="10" ry="34" transform="rotate(0)" /><ellipse rx="10" ry="34" transform="rotate(60)" /><ellipse rx="10" ry="34" transform="rotate(120)" /><ellipse rx="10" ry="34" transform="rotate(180)" /><ellipse rx="10" ry="34" transform="rotate(240)" /><ellipse rx="10" ry="34" transform="rotate(300)" /></g>
+                    <g transform="translate(200 55) scale(.75)" opacity=".85"><ellipse rx="10" ry="34" transform="rotate(20)" /><ellipse rx="10" ry="34" transform="rotate(80)" /><ellipse rx="10" ry="34" transform="rotate(140)" /><ellipse rx="10" ry="34" transform="rotate(200)" /><ellipse rx="10" ry="34" transform="rotate(260)" /><ellipse rx="10" ry="34" transform="rotate(320)" /></g>
+                  </g>
+                  <circle cx="130" cy="80" r="6" fill="#e0c46c" />
+                  <circle cx="200" cy="55" r="4.5" fill="#e0c46c" />
+                  <path d="M20 150 Q40 100 70 80 M260 150 Q250 110 230 95" stroke="#6e8c7f" stroke-width="6" fill="none" opacity=".6" />
+                </svg>
+                <button class="dots" type="button" aria-label="Seçenekler">•••</button>
+              </div>
+              <div class="info">
+                <h4>Sessiz Düşünceler</h4>
+                <p class="author">E. Yılmaz</p>
+                <div class="progress"><span style="width:68%"></span></div>
+                <p class="meta">%68 · Felsefe</p>
+              </div>
+            </article>
+
+            <article class="book" data-title="Yıldızların Altında" data-author="D. Kaya" data-genre="Bilim Kurgu"
+                     data-text="Yıldızların Altında. Tepenin zirvesinde duran yolcu başını kaldırdı. Milyonlarca yıldız, onun için yeniden parlıyordu.">
+              <div class="cover cover-star">
+                <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><radialGradient id="sky3" cx=".55" cy=".6" r=".8"><stop offset="0" stop-color="#3f5f9a" /><stop offset="1" stop-color="#0a1230" /></radialGradient></defs>
+                  <rect width="300" height="150" fill="url(#sky3)" />
+                  <g fill="#fff" id="stars"></g>
+                  <path d="M80 150 Q160 100 230 150 Z" fill="#0b1226" />
+                  <rect x="152" y="96" width="5" height="16" rx="2" fill="#0b1226" />
+                  <circle cx="154.5" cy="92" r="3.5" fill="#0b1226" />
+                </svg>
+                <button class="dots" type="button" aria-label="Seçenekler">•••</button>
+              </div>
+              <div class="info">
+                <h4>Yıldızların Altında</h4>
+                <p class="author">D. Kaya</p>
+                <div class="progress"><span style="width:12%"></span></div>
+                <p class="meta">%12 · Bilim Kurgu</p>
+              </div>
+            </article>
+
+            <a class="library-card" href="#kutuphane" id="libraryBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z" /><line x1="12" y1="6" x2="12" y2="20" /></svg>
+              <span>Kütüphaneye Git</span>
+              <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9,5 16,12 9,19" /></svg></span>
+            </a>
+          </div>
+          <p id="noResult" class="no-result" hidden>Aramanızla eşleşen kitap bulunamadı.</p>
+        </section>
+      </div>
+
+      <div class="panels">
+        <section class="panel stats">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" /><rect x="10" y="8" width="4" height="13" rx="1" /><rect x="17" y="3" width="4" height="18" rx="1" /></svg>
+            <h3>Okuma İstatistikleri</h3>
+          </div>
+          <div class="stats-body">
+            <div class="gauge">
+              <svg viewBox="0 0 200 110" aria-hidden="true">
+                <path d="M20 100 A80 80 0 0 1 180 100" class="g-bg" />
+                <path id="gaugeFill" d="M20 100 A80 80 0 0 1 180 100" class="g-fill" />
+              </svg>
+              <div class="gauge-text"><strong>%67</strong><span>Aylık Okuma Oranı</span></div>
+            </div>
+            <div class="divider-v small"></div>
+            <ul class="numbers">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><line x1="3" y1="10" x2="21" y2="10" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="16" y1="3" x2="16" y2="7" /></svg>
+                <div><small>Bu Ay</small><b>13 saat 17 dk</b></div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z" /><line x1="12" y1="6" x2="12" y2="20" /></svg>
+                <div><small>Toplam Okuma</small><b>21 saat</b></div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel highlights">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" /></svg>
+            <h3>Öne Çıkanlar</h3>
+          </div>
+          <blockquote>
+            “Bazı hikâyeler, yalnızca okunmak için değil, hissedilmek için vardır.”
+            <cite>— Sesli Sayfa</cite>
+          </blockquote>
+        </section>
+      </div>
+    </main>
+
+    <!-- ALT OYNATICI -->
+    <footer class="player">
+      <div class="tools">
+        <label class="pill" for="fileInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" /><polyline points="14,2 14,7 19,7" /><polyline points="9.5,14 12.5,11 15.5,14" /><line x1="12.5" y1="11" x2="12.5" y2="19" /></svg>
+          Dosya Yükle
+        </label>
+        <input id="fileInput" type="file" accept=".txt,.pdf,.epub,.doc,.docx" hidden />
+        <button class="pill" id="cameraBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z" /><circle cx="12" cy="13.5" r="4" /></svg>
+          Kamera Erişimi İste
+        </button>
+      </div>
+
+      <div class="divider-v small"></div>
+
+      <div class="transport">
+        <button id="prevBtn" class="ctrl" type="button" aria-label="Önceki"><svg viewBox="0 0 24 24" class="fill"><rect x="5" y="5" width="3" height="14" /><polygon points="20,5 20,19 9,12" /></svg></button>
+        <button id="playBtn" class="play" type="button" aria-label="Oynat">
+          <svg id="iconPlay" viewBox="0 0 24 24" class="fill"><polygon points="7,4 20,12 7,20" /></svg>
+          <svg id="iconPause" viewBox="0 0 24 24" class="fill" hidden><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+        </button>
+        <button id="nextBtn" class="ctrl" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24" class="fill"><rect x="16" y="5" width="3" height="14" /><polygon points="4,5 4,19 15,12" /></svg></button>
+      </div>
+
+      <div class="divider-v small"></div>
+
+      <div class="volume">
+        <svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" /><path d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" class="stroke" /></svg>
+        <input id="volume" type="range" min="0" max="100" value="60" aria-label="Ses düzeyi" />
+      </div>
+
+      <button id="a11yBtn" class="round-btn" type="button" aria-label="Erişilebilirlik (yüksek kontrast)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2" /><path d="M4 8.5c5 1.5 11 1.5 16 0M12 8.5V14M12 14l-4 7M12 14l4 7" /></svg>
+      </button>
+      <button id="themeBtn" class="round-btn" type="button" aria-label="Gece / gündüz modu" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+/* ===== Sesli Sayfa - script.js ===== */
+(() => {
+  "use strict";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const store = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sessiz geç */ } },
+  };
+
+  /* ---------- Bildirim ---------- */
+  const toastEl = $("#toast");
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+  }
+
+  /* ---------- Yıldızlı gökyüzü kapağı ---------- */
+  const stars = $("#stars");
+  if (stars) {
+    const NS = "http://www.w3.org/2000/svg";
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", (Math.random() * 300).toFixed(1));
+      c.setAttribute("cy", (Math.random() * 110).toFixed(1));
+      c.setAttribute("r", (Math.random() * 1.2 + 0.3).toFixed(2));
+      c.setAttribute("opacity", (Math.random() * 0.7 + 0.3).toFixed(2));
+      stars.appendChild(c);
+    }
+  }
+
+  /* ---------- Yazı boyutu ---------- */
+  const MIN = 12, MAX = 24, STEP = 2;
+  let size = store.get("fontSize", 16);
+  const fontLabel = $("#fontLabel");
+  function applySize() {
+    document.documentElement.style.setProperty("--base", size + "px");
+    fontLabel.textContent = size + "px";
+    store.set("fontSize", size);
+  }
+  $("#fontUp").addEventListener("click", () => { size = Math.min(MAX, size + STEP); applySize(); });
+  $("#fontDown").addEventListener("click", () => { size = Math.max(MIN, size - STEP); applySize(); });
+  applySize();
+
+  /* ---------- Tema (gece/gündüz) ve erişilebilirlik ---------- */
+  const themeBtn = $("#themeBtn");
+  const a11yBtn = $("#a11yBtn");
+  function applyTheme(dark) {
+    document.body.classList.toggle("light", !dark);
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    store.set("dark", dark);
+  }
+  function applyContrast(on) {
+    document.body.classList.toggle("contrast", on);
+    a11yBtn.setAttribute("aria-pressed", String(on));
+    store.set("contrast", on);
+  }
+  themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("light")));
+  a11yBtn.addEventListener("click", () => {
+    const on = !document.body.classList.contains("contrast");
+    applyContrast(on);
+    toast(on ? "Yüksek kontrast modu açık" : "Yüksek kontrast modu kapalı");
+  });
+  applyTheme(store.get("dark", true));
+  applyContrast(store.get("contrast", false));
+
+  /* ---------- Okuma oranı göstergesi ---------- */
+  const gauge = $("#gaugeFill");
+  const PERCENT = 67;
+  requestAnimationFrame(() => {
+    gauge.style.strokeDashoffset = 251.3 * (1 - PERCENT / 100);
+  });
+
+  /* ---------- Arama ---------- */
+  const books = $$(".book");
+  const noResult = $("#noResult");
+  $("#searchInput").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLocaleLowerCase("tr");
+    let visible = 0;
+    books.forEach((b) => {
+      const hay = `${b.dataset.title} ${b.dataset.author} ${b.dataset.genre}`.toLocaleLowerCase("tr");
+      const show = !q || hay.includes(q);
+      b.hidden = !show;
+      if (show) visible++;
+    });
+    noResult.hidden = visible !== 0;
+  });
+
+  /* ---------- Sesli okuma (Web Speech API) ---------- */
+  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+  const playBtn = $("#playBtn");
+  const iconPlay = $("#iconPlay");
+  const iconPause = $("#iconPause");
+  const volume = $("#volume");
+  let current = 0;
+  let playing = false;
+  let customText = null; // yüklenen .txt içeriği
+
+  function setPlaying(state) {
+    playing = state;
+    iconPlay.hidden = state;
+    iconPause.hidden = !state;
+    playBtn.setAttribute("aria-label", state ? "Duraklat" : "Oynat");
+  }
+
+  function markActive() {
+    books.forEach((b, i) => b.classList.toggle("active", i === current));
+  }
+
+  function speak() {
+    if (!synth) { toast("Tarayıcınız sesli okumayı desteklemiyor."); return; }
+    synth.cancel();
+    const text = customText || books[current].dataset.text;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "tr-TR";
+    u.volume = volume.value / 100;
+    const trVoice = synth.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("tr"));
+    if (trVoice) u.voice = trVoice;
+    u.onend = () => setPlaying(false);
+    u.onerror = () => setPlaying(false);
+    synth.speak(u);
+    setPlaying(true);
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (!synth) { toast("Tarayıcınız sesli okumayı desteklemiyor."); return; }
+    if (playing) {
+      synth.pause();
+      setPlaying(false);
+    } else if (synth.paused) {
+      synth.resume();
+      setPlaying(true);
+    } else {
+      markActive();
+      speak();
+    }
+  });
+
+  function change(dir) {
+    const visible = books.map((b, i) => (b.hidden ? -1 : i)).filter((i) => i >= 0);
+    if (!visible.length) return;
+    const pos = visible.indexOf(current);
+    current = visible[(pos + dir + visible.length) % visible.length];
+    customText = null;
+    markActive();
+    books[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (playing) speak();
+    toast(`Seçilen: ${books[current].dataset.title}`);
+  }
+  $("#prevBtn").addEventListener("click", () => change(-1));
+  $("#nextBtn").addEventListener("click", () => change(1));
+
+  books.forEach((b, i) => {
+    b.addEventListener("click", (e) => {
+      if (e.target.closest(".dots")) { toast("Seçenekler yakında eklenecek."); return; }
+      current = i; customText = null; markActive(); speak();
+    });
+  });
+
+  volume.addEventListener("input", () => {
+    // Çalan konuşmanın sesi anlık değişemez; bir sonraki okumada geçerli olur.
+    store.set("volume", volume.value);
+  });
+  volume.value = store.get("volume", 60);
+
+  if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => {};
+  window.addEventListener("beforeunload", () => synth && synth.cancel());
+
+  /* ---------- Dosya yükleme ---------- */
+  $("#fileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.name.toLowerCase().endsWith(".txt")) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        customText = String(reader.result).slice(0, 20000);
+        toast(`"${file.name}" yüklendi, okunuyor...`);
+        speak();
+      };
+      reader.onerror = () => toast("Dosya okunamadı.");
+      reader.readAsText(file, "utf-8");
+    } else {
+      toast(`"${file.name}" alındı. Bu biçimin okunması için sunucu desteği gerekir.`);
+    }
+    e.target.value = "";
+  });
+
+  /* ---------- Kamera erişimi ---------- */
+  $("#cameraBtn").addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast("Bu tarayıcı kamera erişimini desteklemiyor (HTTPS gerekir).");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      stream.getTracks().forEach((t) => t.stop());
+      toast("Kamera izni verildi. Sayfa tarama özelliği yakında!");
+    } catch {
+      toast("Kamera izni verilmedi.");
+    }
+  });
+
+  /* ---------- Diğer düğmeler ---------- */
+  $("#settingsBtn").addEventListener("click", () => toast("Ayarlar yakında eklenecek."));
+  $("#libraryBtn").addEventListener("click", (e) => { e.preventDefault(); toast("Kütüphane sayfası yakında!"); });
+
+  markActive();
+})();
+
+</script>
+</body>
+</html>
