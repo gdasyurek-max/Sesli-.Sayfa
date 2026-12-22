@@ -278,6 +278,106 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* ===== Kitap menüsü ===== */
+.badges { position: absolute; left: .6rem; bottom: .6rem; right: 3rem; display: flex; flex-wrap: wrap; gap: .35rem; pointer-events: none; }
+.badges span { background: rgba(10, 21, 53, .78); color: #fff; font-size: .95rem; padding: .1rem .7rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.dots { cursor: pointer; }
+.pill.small { padding: .25rem 1rem; font-size: 1rem; margin-left: auto; }
+.section-title { flex-wrap: wrap; }
+
+.menu {
+  position: fixed; z-index: 20; width: 20rem; max-width: calc(100vw - 16px);
+  background: var(--panel-solid); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+  padding: .5rem;
+}
+.menu-top { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: stretch; }
+.vsep { background: var(--border); margin: .4rem 0; }
+.menu hr { border: 0; border-top: 1px solid var(--border); margin: .35rem .6rem; }
+.menu-item {
+  display: flex; align-items: center; gap: .9rem; width: 100%;
+  padding: .7rem 1rem; border-radius: 14px; text-align: left; font-size: 1.15rem; line-height: 1.2;
+}
+.menu-item.stacked { flex-direction: column; justify-content: center; text-align: center; gap: .35rem; font-size: 1.05rem; }
+.menu-item svg { width: 1.6rem; height: 1.6rem; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--track); }
+.menu-item:focus-visible { outline-offset: -3px; }
+
+dialog {
+  margin: auto; width: min(26rem, 92vw);
+  background: var(--panel-solid); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 22px; padding: 1.4rem 1.6rem;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog h3 { font-size: 1.8rem; }
+.dlg-book { color: var(--muted); font-size: 1.15rem; margin-bottom: .8rem; }
+.coll-list { list-style: none; display: flex; flex-direction: column; gap: .2rem; max-height: 14rem; overflow: auto; }
+.coll-list label { display: flex; align-items: center; gap: .8rem; padding: .5rem .6rem; border-radius: 12px; font-size: 1.2rem; cursor: pointer; }
+.coll-list label:hover { background: var(--track); }
+.coll-list input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.coll-new { display: flex; gap: .6rem; margin-top: 1rem; }
+.coll-new input { flex: 1; min-width: 0; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 1.1rem; }
+.dlg-actions { display: flex; justify-content: flex-end; margin-top: 1.1rem; }
+
+.toast { z-index: 30; }
+.toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 1rem; }
+.toast button { color: var(--accent-2); font-weight: 700; text-decoration: underline; font-size: 1.15rem; }
+
+/* ===== Paylaşım penceresi ===== */
+.share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .4rem 0 1rem; }
+.share-grid a, .share-grid button {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .7rem .8rem; border-radius: 14px; text-decoration: none; color: var(--text);
+  background: var(--panel); border: 1px solid var(--border); font-size: 1.15rem; transition: background .2s, transform .15s;
+}
+.share-grid a:hover, .share-grid button:hover { background: var(--track); transform: translateY(-2px); }
+.share-grid .wide { grid-column: 1 / -1; background: var(--accent); color: #0a1535; border-color: var(--accent); font-weight: 700; }
+.share-grid .wide:hover { background: var(--accent-2); }
+.share-link { display: flex; flex-direction: column; gap: .3rem; font-size: 1.05rem; color: var(--muted); }
+.share-link input { padding: .55rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 1rem; font-family: inherit; }
+
+/* ===== Çöp kutusu onayı ===== */
+.dlg-actions.two { gap: .8rem; }
+.pill.danger { background: #c0392b; border-color: #c0392b; color: #fff; font-weight: 700; }
+.pill.danger:hover { background: #d9473a; }
+body.contrast .pill.danger { background: #fff; color: #000; border-color: #fff; }
+
+/* ===== Ayarlar ve hesap ===== */
+dialog { max-height: 90vh; overflow: auto; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--border); font-size: 1.2rem; }
+.set-row.col { flex-direction: column; align-items: stretch; gap: .5rem; }
+.set-row label { display: flex; justify-content: space-between; gap: 1rem; }
+.set-row output { color: var(--accent-2); font-weight: 700; }
+.set-row.col input[type="range"] { width: 100%; }
+.set-row select, .field input {
+  width: 100%; padding: .55rem 1rem; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text); font-size: 1.1rem; font-family: inherit;
+}
+.set-row select option { background: var(--panel-solid); color: var(--text); }
+.hint { color: var(--muted); font-size: 1rem; margin-top: .8rem; }
+
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.seg button { padding: .35rem 1.2rem; font-size: 1.1rem; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #0a1535; font-weight: 700; }
+
+input.switch { -webkit-appearance: none; appearance: none; width: 3.2rem; height: 1.8rem; border-radius: 999px; background: var(--track); position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; border: 1px solid var(--border); }
+input.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.8rem - 8px); height: calc(1.8rem - 8px); border-radius: 50%; background: var(--text); transition: transform .2s; }
+input.switch:checked { background: var(--accent); }
+input.switch:checked::after { transform: translateX(1.4rem); background: #0a1535; }
+
+.acc-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+.acc-avatar { width: 3.6rem; height: 3.6rem; border-radius: 50%; background: linear-gradient(135deg, #a78bfa, #60a5fa); color: #0a1535; font-weight: 700; font-size: 1.4rem; display: grid; place-items: center; }
+.field { display: flex; flex-direction: column; gap: .3rem; margin-top: .7rem; font-size: 1.1rem; color: var(--muted); }
+.acc-tools { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+.pill.primary { background: var(--accent); color: #0a1535; border-color: var(--accent); font-weight: 700; }
+.pill.danger-outline { border-color: #e06456; color: #ff9a8f; }
+body.light .pill.danger-outline { color: #b3261e; }
+.pill.danger-outline.armed { background: #c0392b; color: #fff; border-color: #c0392b; }
+dialog .pill { cursor: pointer; }
+
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+
 </style>
 </head>
 <body>
@@ -314,17 +414,17 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
         <h2>Hoş geldiniz</h2>
         <div class="user">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" /><path d="M3.5 21c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
-          <span>Yasemin Demirel</span>
+          <span id="userName">Yasemin Demirel</span>
         </div>
       </div>
 
       <div class="top-actions">
         <div class="top-row">
-          <button class="pill" id="settingsBtn" type="button">
+          <button class="pill" id="settingsBtn" type="button" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.2 5.2-.1-1.4 1.8-1.4-1.8-3.1-2.1.8a7.8 7.8 0 0 0-1.2-.7L16.4 5h-3.6l-.4 2.2c-.4.2-.8.4-1.2.7l-2.1-.8-1.8 3.1 1.8 1.4-.1 1.4.1 1.4-1.8 1.4 1.8 3.1 2.1-.8c.4.3.8.5 1.2.7l.4 2.2h3.6l.4-2.2c.4-.2.8-.4 1.2-.7l2.1.8 1.8-3.1-1.8-1.4z" /></svg>
             Ayarlar
           </button>
-          <button class="avatar" type="button" aria-label="Profil">
+          <button class="avatar" id="accountBtn" type="button" aria-label="Hesap ayarları" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" /><path d="M3.5 21c0-5 3.8-8 8.5-8s8.5 3 8.5 8z" /></svg>
           </button>
         </div>
@@ -350,10 +450,11 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
           <div class="section-title">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z" /><line x1="12" y1="6" x2="12" y2="20" /></svg>
             <h3>Son Okunanlar</h3>
+            <button class="pill small" id="restoreBtn" type="button" hidden></button>
           </div>
 
           <div class="cards" id="cards">
-            <article class="book" data-title="Sonsuzluk Denizi" data-author="M. Arslan" data-genre="Kurgu"
+            <article class="book" data-id="deniz" data-progress="42" data-title="Sonsuzluk Denizi" data-author="M. Arslan" data-genre="Kurgu"
                      data-text="Sonsuzluk Denizi. Dalgalar kıyıya vururken, gökyüzü mor ve pembe renklere bürünüyordu. Uzakta bir yelken, ufka doğru yavaşça süzülüyordu.">
               <div class="cover cover-sea">
                 <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -364,6 +465,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
                   <rect y="100" width="300" height="50" fill="#44507a" />
                   <rect y="112" width="300" height="38" fill="#2f3a63" opacity=".7" />
                 </svg>
+                <div class="badges"></div>
                 <button class="dots" type="button" aria-label="Seçenekler">•••</button>
               </div>
               <div class="info">
@@ -374,7 +476,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
               </div>
             </article>
 
-            <article class="book" data-title="Sessiz Düşünceler" data-author="E. Yılmaz" data-genre="Felsefe"
+            <article class="book" data-id="dusunce" data-progress="68" data-title="Sessiz Düşünceler" data-author="E. Yılmaz" data-genre="Felsefe"
                      data-text="Sessiz Düşünceler. Bazen en derin cevaplar, en sessiz anlarda gelir. Zihin durulduğunda, kalp konuşmaya başlar.">
               <div class="cover cover-lily">
                 <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -387,6 +489,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
                   <circle cx="200" cy="55" r="4.5" fill="#e0c46c" />
                   <path d="M20 150 Q40 100 70 80 M260 150 Q250 110 230 95" stroke="#6e8c7f" stroke-width="6" fill="none" opacity=".6" />
                 </svg>
+                <div class="badges"></div>
                 <button class="dots" type="button" aria-label="Seçenekler">•••</button>
               </div>
               <div class="info">
@@ -397,7 +500,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
               </div>
             </article>
 
-            <article class="book" data-title="Yıldızların Altında" data-author="D. Kaya" data-genre="Bilim Kurgu"
+            <article class="book" data-id="yildiz" data-progress="12" data-title="Yıldızların Altında" data-author="D. Kaya" data-genre="Bilim Kurgu"
                      data-text="Yıldızların Altında. Tepenin zirvesinde duran yolcu başını kaldırdı. Milyonlarca yıldız, onun için yeniden parlıyordu.">
               <div class="cover cover-star">
                 <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -408,6 +511,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
                   <rect x="152" y="96" width="5" height="16" rx="2" fill="#0b1226" />
                   <circle cx="154.5" cy="92" r="3.5" fill="#0b1226" />
                 </svg>
+                <div class="badges"></div>
                 <button class="dots" type="button" aria-label="Seçenekler">•••</button>
               </div>
               <div class="info">
@@ -510,6 +614,149 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
     </footer>
   </div>
 
+  <!-- KİTAP MENÜSÜ -->
+  <div id="bookMenu" class="menu" role="menu" aria-label="Kitap seçenekleri" hidden>
+    <div class="menu-top">
+      <button class="menu-item stacked" role="menuitem" type="button" data-action="share">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4" /><path d="M5 12v8h14v-8" /></svg>
+        <span>Paylaş</span>
+      </button>
+      <span class="vsep" aria-hidden="true"></span>
+      <button class="menu-item stacked" role="menuitem" type="button" data-action="readlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
+        <span id="mReadlistLabel">Okunacak listesine ekle</span>
+      </button>
+    </div>
+    <hr />
+    <button class="menu-item" role="menuitem" type="button" data-action="collection">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" /><line x1="3" y1="11" x2="12" y2="11" /><line x1="3" y1="16" x2="10" y2="16" /><circle cx="18" cy="17" r="4" /><line x1="18" y1="15" x2="18" y2="19" /><line x1="16" y1="17" x2="20" y2="17" /></svg>
+      <span>Koleksiyona ekle</span>
+    </button>
+    <button class="menu-item" role="menuitem" type="button" data-action="done">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><polyline points="8,12.5 11,15.5 16,9" /></svg>
+      <span id="mDoneLabel">Okundu olarak işaretle</span>
+    </button>
+    <hr />
+    <button class="menu-item" role="menuitem" type="button" data-action="remove">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="8" y1="12" x2="16" y2="12" /></svg>
+      <span>Son okunanlardan çıkar</span>
+    </button>
+    <button class="menu-item" role="menuitem" type="button" data-action="trash">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg>
+      <span>Çöp kutusuna taşı</span>
+    </button>
+  </div>
+
+  <!-- KOLEKSİYON PENCERESİ -->
+  <dialog id="collDialog" aria-labelledby="collTitle">
+    <form method="dialog" id="collForm">
+      <h3 id="collTitle">Koleksiyona ekle</h3>
+      <p id="collBook" class="dlg-book"></p>
+      <ul id="collList" class="coll-list"></ul>
+      <div class="coll-new">
+        <input id="collNew" type="text" maxlength="30" placeholder="Yeni koleksiyon adı" aria-label="Yeni koleksiyon adı" />
+        <button type="button" id="collAdd" class="pill">Oluştur</button>
+      </div>
+      <div class="dlg-actions"><button class="pill" value="close">Kapat</button></div>
+    </form>
+  </dialog>
+
+  <!-- PAYLAŞIM PENCERESİ -->
+  <dialog id="shareDialog" aria-labelledby="shareTitle">
+    <form method="dialog">
+      <h3 id="shareTitle">Paylaş</h3>
+      <p id="shareBook" class="dlg-book"></p>
+      <div class="share-grid" id="shareGrid"></div>
+      <label class="share-link">
+        <span>Bağlantı</span>
+        <input id="shareUrl" type="text" readonly />
+      </label>
+      <div class="dlg-actions"><button class="pill" value="close">Kapat</button></div>
+    </form>
+  </dialog>
+
+  <!-- ÇÖP KUTUSU ONAYI -->
+  <dialog id="trashDialog" aria-labelledby="trashTitle" aria-describedby="trashText">
+    <form method="dialog">
+      <h3 id="trashTitle">Emin misin?</h3>
+      <p id="trashText" class="dlg-book"></p>
+      <div class="dlg-actions two">
+        <button class="pill" value="cancel" id="trashCancel">Vazgeç</button>
+        <button class="pill danger" type="button" id="trashConfirm">Evet, taşı</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- AYARLAR PENCERESİ -->
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <h3 id="settingsTitle">Ayarlar</h3>
+      <div class="set-row">
+        <span>Tema</span>
+        <div class="seg" role="group" aria-label="Tema">
+          <button type="button" id="sThemeDark" aria-pressed="true">Gece</button>
+          <button type="button" id="sThemeLight" aria-pressed="false">Gündüz</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <label for="sContrast">Yüksek kontrast</label>
+        <input type="checkbox" class="switch" id="sContrast" />
+      </div>
+      <div class="set-row col">
+        <label for="sSize">Yazı boyutu <output id="sSizeVal"></output></label>
+        <input type="range" id="sSize" min="12" max="24" step="2" />
+      </div>
+      <div class="set-row col">
+        <label for="sRate">Okuma hızı <output id="sRateVal"></output></label>
+        <input type="range" id="sRate" min="0.5" max="1.5" step="0.1" />
+      </div>
+      <div class="set-row col">
+        <label for="sVol">Ses düzeyi <output id="sVolVal"></output></label>
+        <input type="range" id="sVol" min="0" max="100" step="5" />
+      </div>
+      <div class="set-row col">
+        <label for="sVoice">Okuyucu ses</label>
+        <select id="sVoice"></select>
+      </div>
+      <div class="set-row">
+        <label for="sMotion">Animasyonları azalt</label>
+        <input type="checkbox" class="switch" id="sMotion" />
+      </div>
+      <p class="hint">Okuma hızı, ses düzeyi ve okuyucu ses bir sonraki okumada geçerli olur. Ayarlar yalnızca bu tarayıcıda saklanır.</p>
+      <div class="dlg-actions two">
+        <button type="button" class="pill" id="sReset">Varsayılana dön</button>
+        <button class="pill" value="close">Kapat</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- HESAP AYARLARI PENCERESİ -->
+  <dialog id="accountDialog" aria-labelledby="accTitle">
+    <form method="dialog" id="accForm">
+      <div class="acc-head">
+        <span class="acc-avatar" id="accInitials" aria-hidden="true">YD</span>
+        <h3 id="accTitle">Hesap ayarları</h3>
+      </div>
+      <div class="field">
+        <label for="accName">Ad Soyad</label>
+        <input id="accName" type="text" maxlength="40" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="accEmail">E-posta</label>
+        <input id="accEmail" type="email" maxlength="80" placeholder="ornek@eposta.com" autocomplete="email" />
+      </div>
+      <p class="hint">Hesap bilgileri yalnızca bu tarayıcıda saklanır, bir sunucuya gönderilmez.</p>
+      <div class="acc-tools">
+        <button type="button" class="pill" id="accExport">Verilerimi indir</button>
+        <button type="button" class="pill danger-outline" id="accDelete">Tüm verilerimi sil</button>
+      </div>
+      <div class="dlg-actions two">
+        <button class="pill" value="cancel" formnovalidate>Vazgeç</button>
+        <button class="pill primary" value="save">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
 /* ===== Sesli Sayfa - script.js ===== */
@@ -526,11 +773,19 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
   /* ---------- Bildirim ---------- */
   const toastEl = $("#toast");
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, action) {
     toastEl.textContent = msg;
+    toastEl.classList.toggle("has-action", !!action);
+    if (action) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = action.label;
+      b.addEventListener("click", () => { action.fn(); toastEl.classList.remove("show"); });
+      toastEl.appendChild(b);
+    }
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), action ? 7000 : 3200);
   }
 
   /* ---------- Yıldızlı gökyüzü kapağı ---------- */
@@ -592,17 +847,6 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
   /* ---------- Arama ---------- */
   const books = $$(".book");
   const noResult = $("#noResult");
-  $("#searchInput").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLocaleLowerCase("tr");
-    let visible = 0;
-    books.forEach((b) => {
-      const hay = `${b.dataset.title} ${b.dataset.author} ${b.dataset.genre}`.toLocaleLowerCase("tr");
-      const show = !q || hay.includes(q);
-      b.hidden = !show;
-      if (show) visible++;
-    });
-    noResult.hidden = visible !== 0;
-  });
 
   /* ---------- Sesli okuma (Web Speech API) ---------- */
   const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
@@ -632,8 +876,12 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "tr-TR";
     u.volume = volume.value / 100;
-    const trVoice = synth.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("tr"));
-    if (trVoice) u.voice = trVoice;
+    u.rate = Number(store.get("rate", 1)) || 1;
+    const allVoices = synth.getVoices();
+    const savedVoice = store.get("voice", "");
+    const chosen = (savedVoice && allVoices.find((v) => v.voiceURI === savedVoice))
+      || allVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("tr"));
+    if (chosen) u.voice = chosen;
     u.onend = () => setPlaying(false);
     u.onerror = () => setPlaying(false);
     synth.speak(u);
@@ -670,7 +918,7 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
 
   books.forEach((b, i) => {
     b.addEventListener("click", (e) => {
-      if (e.target.closest(".dots")) { toast("Seçenekler yakında eklenecek."); return; }
+      if (e.target.closest(".dots")) return;
       current = i; customText = null; markActive(); speak();
     });
   });
@@ -719,8 +967,443 @@ body.light #themeBtn[aria-pressed="false"] { background: var(--panel-solid); }
   });
 
   /* ---------- Diğer düğmeler ---------- */
-  $("#settingsBtn").addEventListener("click", () => toast("Ayarlar yakında eklenecek."));
   $("#libraryBtn").addEventListener("click", (e) => { e.preventDefault(); toast("Kütüphane sayfası yakında!"); });
+
+
+  /* ---------- Kitap menüsü ---------- */
+  const menu = $("#bookMenu");
+  const dialog = $("#collDialog");
+  const restoreBtn = $("#restoreBtn");
+  const state = store.get("bookState", {});
+  let collections = store.get("collections", ["Favoriler", "Gece Dinlemeleri", "Okul Kitapları"]);
+  let query = "";
+  let menuIdx = -1;
+  let menuBtn = null;
+  let dialogIdx = -1;
+
+  const bs = (id) => (state[id] = state[id] || { readlist: false, done: false, removed: null, collections: [] });
+  const save = () => { store.set("bookState", state); store.set("collections", collections); };
+
+  function renderBook(i) {
+    const b = books[i];
+    const s = bs(b.dataset.id);
+    const pct = s.done ? 100 : Number(b.dataset.progress);
+    $(".progress span", b).style.width = pct + "%";
+    $(".meta", b).textContent = `%${pct} · ${b.dataset.genre}`;
+    const box = $(".badges", b);
+    box.replaceChildren();
+    const add = (t) => { const el = document.createElement("span"); el.textContent = t; box.appendChild(el); };
+    if (s.done) add("✓ Okundu");
+    if (s.readlist) add("Okunacak");
+    s.collections.forEach(add);
+  }
+
+  function applyFilter() {
+    let visible = 0, removed = 0;
+    books.forEach((b) => {
+      const s = bs(b.dataset.id);
+      const hay = `${b.dataset.title} ${b.dataset.author} ${b.dataset.genre}`.toLocaleLowerCase("tr");
+      if (s.removed) removed++;
+      const show = !s.removed && (!query || hay.includes(query));
+      b.hidden = !show;
+      if (show) visible++;
+    });
+    restoreBtn.hidden = removed === 0;
+    restoreBtn.textContent = `Gizlenenleri geri getir (${removed})`;
+    noResult.hidden = visible !== 0;
+    noResult.textContent = query ? "Aramanızla eşleşen kitap bulunamadı." : "Son okunanlarda kitap kalmadı.";
+  }
+
+  $("#searchInput").addEventListener("input", (e) => {
+    query = e.target.value.trim().toLocaleLowerCase("tr");
+    applyFilter();
+  });
+
+  function openMenu(i, btn) {
+    menuIdx = i;
+    menuBtn = btn;
+    const s = bs(books[i].dataset.id);
+    $("#mReadlistLabel").textContent = s.readlist ? "Okunacak listesinden çıkar" : "Okunacak listesine ekle";
+    $("#mDoneLabel").textContent = s.done ? "Okunmadı olarak işaretle" : "Okundu olarak işaretle";
+    menu.hidden = false;
+    const r = btn.getBoundingClientRect();
+    const w = menu.offsetWidth, h = menu.offsetHeight;
+    const left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+    let top = r.bottom + 6;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    menu.style.left = left + "px";
+    menu.style.top = top + "px";
+    btn.setAttribute("aria-expanded", "true");
+    $(".menu-item", menu).focus();
+  }
+
+  function closeMenu(focusBack) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (focusBack) menuBtn.focus();
+    }
+    menuBtn = null;
+  }
+
+  $$(".dots").forEach((d) => {
+    const i = books.indexOf(d.closest(".book"));
+    d.setAttribute("aria-haspopup", "menu");
+    d.setAttribute("aria-expanded", "false");
+    d.setAttribute("aria-label", `${books[i].dataset.title} için seçenekler`);
+    d.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!menu.hidden && menuBtn === d) closeMenu(true);
+      else { closeMenu(false); openMenu(i, d); }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !e.target.closest(".dots")) closeMenu(false);
+  });
+  window.addEventListener("resize", () => closeMenu(false));
+  window.addEventListener("scroll", () => closeMenu(false), true);
+  menu.addEventListener("keydown", (e) => {
+    const items = $$(".menu-item", menu);
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === "Tab") closeMenu(false);
+  });
+
+  function removeBook(i, kind) {
+    const b = books[i];
+    const s = bs(b.dataset.id);
+    s.removed = kind;
+    save();
+    if (i === current) {
+      if (synth) synth.cancel();
+      setPlaying(false);
+    }
+    applyFilter();
+    if (b.hidden && i === current) {
+      const v = books.findIndex((x) => !x.hidden);
+      if (v >= 0) { current = v; markActive(); }
+    }
+    toast(
+      kind === "trash" ? `"${b.dataset.title}" çöp kutusuna taşındı.` : `"${b.dataset.title}" son okunanlardan çıkarıldı.`,
+      { label: "Geri al", fn: () => { s.removed = null; save(); applyFilter(); } }
+    );
+  }
+
+  /* ---------- Paylaşım ---------- */
+  const shareDialog = $("#shareDialog");
+  const shareGrid = $("#shareGrid");
+  const shareUrl = $("#shareUrl");
+
+  function bookLink(b) {
+    return `${location.origin === "null" ? "" : location.origin}${location.pathname}#kitap=${b.dataset.id}`;
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch { /* eski yönteme geç */ }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function shareBook(b) {
+    const url = bookLink(b);
+    const text = `${b.dataset.title} (${b.dataset.author}) kitabını Sesli Sayfa'da dinle:`;
+    const q = encodeURIComponent;
+    $("#shareBook").textContent = `${b.dataset.title} · ${b.dataset.author}`;
+    shareUrl.value = url;
+    shareGrid.replaceChildren();
+
+    const addLink = (label, href) => {
+      const a = document.createElement("a");
+      a.textContent = label;
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      shareGrid.appendChild(a);
+    };
+    const addBtn = (label, fn, cls) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.textContent = label;
+      if (cls) el.className = cls;
+      el.addEventListener("click", fn);
+      shareGrid.appendChild(el);
+    };
+
+    if (navigator.share) {
+      addBtn("Cihazla paylaş…", async () => {
+        try { await navigator.share({ title: `${b.dataset.title} - Sesli Sayfa`, text, url }); shareDialog.close(); }
+        catch { /* iptal edildi */ }
+      }, "wide");
+    }
+    addLink("WhatsApp", `https://wa.me/?text=${q(text + " " + url)}`);
+    addLink("Telegram", `https://t.me/share/url?url=${q(url)}&text=${q(text)}`);
+    addLink("X (Twitter)", `https://twitter.com/intent/tweet?text=${q(text)}&url=${q(url)}`);
+    addLink("E-posta", `mailto:?subject=${q(b.dataset.title + " - Sesli Sayfa")}&body=${q(text + "\n" + url)}`);
+    addBtn("Bağlantıyı kopyala", async () => {
+      const ok = await copyText(url);
+      toast(ok ? "Bağlantı kopyalandı." : "Kopyalanamadı, bağlantıyı elle seçip kopyalayın.");
+      if (ok) shareDialog.close();
+    }, "wide");
+
+    shareDialog.showModal();
+  }
+  shareUrl.addEventListener("focus", () => shareUrl.select());
+  shareDialog.addEventListener("click", (e) => { if (e.target === shareDialog) shareDialog.close(); });
+
+  menu.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const i = menuIdx;
+    const b = books[i];
+    const s = bs(b.dataset.id);
+    const title = b.dataset.title;
+    closeMenu(false);
+    switch (btn.dataset.action) {
+      case "share": shareBook(b); break;
+      case "readlist":
+        s.readlist = !s.readlist; save(); renderBook(i);
+        toast(s.readlist ? `"${title}" okunacak listesine eklendi.` : `"${title}" okunacak listesinden çıkarıldı.`);
+        break;
+      case "collection": openDialog(i); break;
+      case "done":
+        s.done = !s.done; save(); renderBook(i);
+        toast(s.done ? `"${title}" okundu olarak işaretlendi.` : `"${title}" okunmadı olarak işaretlendi.`);
+        break;
+      case "remove": removeBook(i, "recent"); break;
+      case "trash": askTrash(i); break;
+    }
+  });
+
+  /* ---------- Çöp kutusu onayı ---------- */
+  const trashDialog = $("#trashDialog");
+  let trashIdx = -1;
+  function askTrash(i) {
+    trashIdx = i;
+    $("#trashText").textContent = `"${books[i].dataset.title}" çöp kutusuna taşınacak. Devam etmek istiyor musun?`;
+    trashDialog.showModal();
+    $("#trashCancel").focus();
+  }
+  $("#trashConfirm").addEventListener("click", () => {
+    trashDialog.close();
+    if (trashIdx >= 0) removeBook(trashIdx, "trash");
+    trashIdx = -1;
+  });
+  trashDialog.addEventListener("click", (e) => { if (e.target === trashDialog) trashDialog.close(); });
+
+  restoreBtn.addEventListener("click", () => {
+    books.forEach((b) => { bs(b.dataset.id).removed = null; });
+    save(); applyFilter();
+    toast("Gizlenen kitaplar geri getirildi.");
+  });
+
+  /* ---------- Koleksiyon penceresi ---------- */
+  function renderCollections() {
+    const list = $("#collList");
+    list.replaceChildren();
+    const s = bs(books[dialogIdx].dataset.id);
+    collections.forEach((name) => {
+      const li = document.createElement("li");
+      const label = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = s.collections.includes(name);
+      cb.addEventListener("change", () => {
+        s.collections = cb.checked ? [...s.collections, name] : s.collections.filter((c) => c !== name);
+        save(); renderBook(dialogIdx);
+      });
+      label.append(cb, document.createTextNode(name));
+      li.appendChild(label);
+      list.appendChild(li);
+    });
+  }
+
+  function openDialog(i) {
+    dialogIdx = i;
+    $("#collBook").textContent = books[i].dataset.title;
+    $("#collNew").value = "";
+    renderCollections();
+    dialog.showModal();
+  }
+
+  function addCollection() {
+    const input = $("#collNew");
+    const name = input.value.trim();
+    if (!name) return;
+    if (!collections.includes(name)) collections.push(name);
+    const s = bs(books[dialogIdx].dataset.id);
+    if (!s.collections.includes(name)) s.collections.push(name);
+    input.value = "";
+    save(); renderCollections(); renderBook(dialogIdx);
+  }
+  $("#collAdd").addEventListener("click", addCollection);
+  $("#collNew").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addCollection(); } });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  books.forEach((_, i) => renderBook(i));
+  applyFilter();
+
+  // Paylaşılan bağlantı (#kitap=...) ile gelindiyse o kitabı öne çıkar
+  function openShared() {
+    const m = location.hash.match(/^#kitap=([\w-]+)/);
+    if (!m) return;
+    const i = books.findIndex((b) => b.dataset.id === m[1]);
+    if (i < 0 || books[i].hidden) return;
+    current = i;
+    markActive();
+    books[i].scrollIntoView({ inline: "center", block: "nearest" });
+    toast(`Paylaşılan kitap: ${books[i].dataset.title}`);
+  }
+  openShared();
+  window.addEventListener("hashchange", openShared);
+
+
+  /* ---------- Ayarlar penceresi ---------- */
+  const setDlg = $("#settingsDialog");
+  const sSize = $("#sSize"), sRate = $("#sRate"), sVol = $("#sVol"), sVoice = $("#sVoice");
+  const sContrast = $("#sContrast"), sMotion = $("#sMotion");
+
+  function applyMotion(on) {
+    document.body.classList.toggle("reduce-motion", on);
+    store.set("reduceMotion", on);
+  }
+  applyMotion(store.get("reduceMotion", window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+
+  function loadVoices() {
+    if (!synth) { sVoice.disabled = true; sVoice.replaceChildren(new Option("Desteklenmiyor", "")); return; }
+    const isTr = (v) => v.lang && v.lang.toLowerCase().startsWith("tr");
+    const sorted = [...synth.getVoices()].sort((a, b) => Number(isTr(b)) - Number(isTr(a)));
+    sVoice.replaceChildren(new Option("Otomatik (Türkçe)", ""));
+    sorted.forEach((v) => sVoice.add(new Option(`${v.name} (${v.lang})`, v.voiceURI)));
+    const saved = store.get("voice", "");
+    sVoice.value = saved;
+    if (sVoice.value !== saved) sVoice.value = "";
+  }
+  if (synth) synth.addEventListener("voiceschanged", loadVoices);
+
+  function syncSettings() {
+    const dark = !document.body.classList.contains("light");
+    $("#sThemeDark").setAttribute("aria-pressed", String(dark));
+    $("#sThemeLight").setAttribute("aria-pressed", String(!dark));
+    sSize.value = size;
+    $("#sSizeVal").textContent = size + "px";
+    const rate = Number(store.get("rate", 1)) || 1;
+    sRate.value = rate;
+    $("#sRateVal").textContent = rate.toFixed(1) + "×";
+    sVol.value = volume.value;
+    $("#sVolVal").textContent = volume.value + "%";
+    sContrast.checked = document.body.classList.contains("contrast");
+    sMotion.checked = document.body.classList.contains("reduce-motion");
+    loadVoices();
+  }
+
+  $("#settingsBtn").addEventListener("click", () => { syncSettings(); setDlg.showModal(); });
+  setDlg.addEventListener("click", (e) => { if (e.target === setDlg) setDlg.close(); });
+
+  $("#sThemeDark").addEventListener("click", () => { applyTheme(true); syncSettings(); });
+  $("#sThemeLight").addEventListener("click", () => { applyTheme(false); syncSettings(); });
+  sContrast.addEventListener("change", () => applyContrast(sContrast.checked));
+  sMotion.addEventListener("change", () => applyMotion(sMotion.checked));
+  sSize.addEventListener("input", () => { size = Number(sSize.value); applySize(); $("#sSizeVal").textContent = size + "px"; });
+  sRate.addEventListener("input", () => { store.set("rate", Number(sRate.value)); $("#sRateVal").textContent = Number(sRate.value).toFixed(1) + "×"; });
+  sVol.addEventListener("input", () => { volume.value = sVol.value; volume.dispatchEvent(new Event("input")); $("#sVolVal").textContent = sVol.value + "%"; });
+  sVoice.addEventListener("change", () => store.set("voice", sVoice.value));
+  $("#sReset").addEventListener("click", () => {
+    applyTheme(true); applyContrast(false);
+    size = 16; applySize();
+    store.set("rate", 1); store.set("voice", "");
+    volume.value = 60; volume.dispatchEvent(new Event("input"));
+    applyMotion(false);
+    syncSettings();
+    toast("Ayarlar varsayılana döndürüldü.");
+  });
+
+  /* ---------- Hesap ayarları ---------- */
+  const accDlg = $("#accountDialog");
+  const account = Object.assign({ name: "Yasemin Demirel", email: "" }, store.get("account", {}));
+  const initials = (n) => n.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toLocaleUpperCase("tr") || "?";
+
+  function renderAccount() { $("#userName").textContent = account.name; }
+  renderAccount();
+
+  $("#accountBtn").addEventListener("click", () => {
+    $("#accName").value = account.name;
+    $("#accEmail").value = account.email;
+    $("#accInitials").textContent = initials(account.name);
+    resetDelete();
+    accDlg.showModal();
+  });
+  $("#accName").addEventListener("input", (e) => { $("#accInitials").textContent = initials(e.target.value); });
+  accDlg.addEventListener("click", (e) => { if (e.target === accDlg) accDlg.close(); });
+
+  $("#accForm").addEventListener("submit", (e) => {
+    if (e.submitter && e.submitter.value !== "save") return;
+    account.name = $("#accName").value.trim() || account.name;
+    account.email = $("#accEmail").value.trim();
+    store.set("account", account);
+    renderAccount();
+    toast("Hesap bilgileri kaydedildi.");
+  });
+
+  $("#accExport").addEventListener("click", () => {
+    const data = {
+      hesap: account,
+      ayarlar: {
+        yaziBoyutu: size,
+        tema: document.body.classList.contains("light") ? "gunduz" : "gece",
+        yuksekKontrast: document.body.classList.contains("contrast"),
+        okumaHizi: store.get("rate", 1),
+        sesDuzeyi: Number(volume.value),
+      },
+      kitaplar: state,
+      koleksiyonlar: collections,
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sesli-sayfa-verilerim.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("Verilerin indirildi.");
+  });
+
+  const delBtn = $("#accDelete");
+  let delTimer = null;
+  function resetDelete() {
+    clearTimeout(delTimer);
+    delTimer = null;
+    delBtn.classList.remove("armed");
+    delBtn.textContent = "Tüm verilerimi sil";
+  }
+  delBtn.addEventListener("click", () => {
+    if (!delTimer) {
+      delBtn.classList.add("armed");
+      delBtn.textContent = "Emin misin? Silmek için tekrar bas";
+      delTimer = setTimeout(resetDelete, 5000);
+      return;
+    }
+    ["fontSize", "dark", "contrast", "volume", "bookState", "collections", "rate", "voice", "reduceMotion", "account"]
+      .forEach((k) => { try { localStorage.removeItem(k); } catch { /* sessiz geç */ } });
+    location.reload();
+  });
+  accDlg.addEventListener("close", resetDelete);
 
   markActive();
 })();
